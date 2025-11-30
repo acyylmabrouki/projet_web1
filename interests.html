@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Centres d'Intérêt - Acil Mabrouki</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        :root {
+            --military-green: #4b6e46;
+            --dark-green: #3d5736;
+            --light-gray: #f5f5f5;
+        }
+
+        .interest-hero {
+            background: linear-gradient(135deg, var(--military-green) 0%, var(--dark-green) 100%);
+            color: white;
+            padding: 120px 0 80px;
+            text-align: center;
+        }
+
+        .interest-card {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            border-left: 4px solid var(--military-green);
+            transition: transform 0.3s ease;
+        }
+
+        .interest-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .interest-icon {
+            font-size: 3rem;
+            color: var(--military-green);
+            margin-bottom: 1rem;
+        }
+
+        .quality-badge {
+            background: linear-gradient(135deg, var(--military-green), var(--dark-green));
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            margin: 0.3rem;
+            display: inline-block;
+            font-size: 0.9rem;
+        }
+
+        .photo-gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .gallery-item {
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .gallery-item:hover {
+            transform: scale(1.05);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .passion-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .passion-item {
+            text-align: center;
+            padding: 2rem;
+            background: rgba(75, 110, 70, 0.05);
+            border-radius: 15px;
+            transition: all 0.3s ease;
+        }
+
+        .passion-item:hover {
+            background: rgba(75, 110, 70, 0.1);
+            transform: translateY(-5px);
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+        <div class="container-fluid">
+            <a class="navbar-brand fw-bold" href="index.html">Acil Mabrouki</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Accueil</a></li>
+                    <li class="nav-item"><a class="nav-link" href="formation.html">Formation</a></li>
+                    <li class="nav-item"><a class="nav-link" href="competences.html">Compétences</a></li>
+                    <li class="nav-item"><a class="nav-link" href="experience.html">Expérience</a></li>
+                    <li class="nav-item"><a class="nav-link" href="projets.html">Projets</a></li>
+                    <li class="nav-item"><a class="nav-link" href="quiz.html">Quiz</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="interests.html">Centres d'Intérêt</a></li>
+                    <li class="nav-item"><a class="nav-link" href="testimonials.html">IIT</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="interest-hero">
+        <div class="container">
+            <h1 class="display-4 fw-bold mb-3">Mes Centres d'Intérêt</h1>
+            <p class="lead">Découvrez mes passions, sports préférés et valeurs personnelles</p>
+        </div>
+    </section>
+
+    <!-- Sports Section -->
+    <section class="py-5 section-light">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-8 mx-auto">
+                    <div class="interest-card">
+                        <div class="interest-icon">
+                            <i class="fas fa-basketball-ball"></i>
+                        </div>
+                        <h3>Sports & Activités Physiques</h3>
+                        <p class="lead">Une vie équilibrée entre l'esprit et le corps</p>
+                        
+                        <div class="passion-grid">
+                            <div class="passion-item">
+                                <i class="fas fa-basketball-ball fa-2x mb-3" style="color: #4b6e46;"></i>
+                                <h5>Basketball</h5>
+                                <p>Passionnée par le basketball depuis mon jeune âge. J'apprécie l'esprit d'équipe, la stratégie et la discipline que ce sport enseigne.</p>
+                            </div>
+                            <div class="passion-item">
+                                <i class="fas fa-swimmer fa-2x mb-3" style="color: #4b6e46;"></i>
+                                <h5>Natation</h5>
+                                <p>La natation est pour moi une source de détente et de dépassement personnel. Un sport complet qui allie force mentale et physique.</p>
+                            </div>
+                            <div class="passion-item">
+                                <i class="fas fa-hiking fa-2x mb-3" style="color: #4b6e46;"></i>
+                                <h5>Randonnée</h5>
+                                <p>Explorer la nature à travers la randonnée me permet de me ressourcer et d'apprécier la beauté de notre environnement.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Voyages et Découvertes -->
+    <section class="py-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-10 mx-auto">
+                    <div class="interest-card">
+                        <div class="interest-icon">
+                            <i class="fas fa-globe-americas"></i>
+                        </div>
+                        <h3>Voyages & Découvertes</h3>
+                        <p class="lead">Explorer de nouveaux horizons et cultures</p>
+                        
+                        <div class="row">
+                            <div class="col-md-6">
+                                <h5>Ce que j'aime découvrir :</h5>
+                                <ul class="list-unstyled">
+                                    <li class="mb-2"><i class="fas fa-map-marker-alt text-primary me-2"></i> Nouveaux endroits et cultures</li>
+                                    <li class="mb-2"><i class="fas fa-utensils text-primary me-2"></i> Cuisines traditionnelles</li>
+                                    <li class="mb-2"><i class="fas fa-landmark text-primary me-2"></i> Sites historiques</li>
+                                    <li class="mb-2"><i class="fas fa-mountain text-primary me-2"></i> Paysages naturels</li>
+                                </ul>
+                            </div>
+                            <div class="col-md-6">
+                                <h5>Mes prochaines destinations rêvées :</h5>
+                                <ul class="list-unstyled">
+                                    <li class="mb-2"><i class="fas fa-flag text-success me-2"></i> Japon - Culture et technologie</li>
+                                    <li class="mb-2"><i class="fas fa-flag text-success me-2"></i> Norvège - Fjords et aurores boréales</li>
+                                    <li class="mb-2"><i class="fas fa-flag text-success me-2"></i> Canada - Nature sauvage</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Qualités Personnelles -->
+    <section class="py-5 section-light">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-8 mx-auto">
+                    <div class="interest-card">
+                        <div class="interest-icon">
+                            <i class="fas fa-heart"></i>
+                        </div>
+                        <h3>Mes Valeurs & Qualités</h3>
+                        <p class="lead">L'éthique qui guide mes actions et décisions</p>
+                        
+                        <div class="row text-center">
+                            <div class="col-md-4 mb-4">
+                                <div class="p-3">
+                                    <i class="fas fa-users fa-2x mb-3" style="color: #4b6e46;"></i>
+                                    <h5>Esprit d'Équipe</h5>
+                                    <p>Croire en la force du collectif et de la collaboration</p>
+                                </div>
+                            </div>
+                            <div class="col-md-4 mb-4">
+                                <div class="p-3">
+                                    <i class="fas fa-lightbulb fa-2x mb-3" style="color: #4b6e46;"></i>
+                                    <h5>Créativité</h5>
+                                    <p>Chercher des solutions innovantes aux défis complexes</p>
+                                </div>
+                            </div>
+                            <div class="col-md-4 mb-4">
+                                <div class="p-3">
+                                    <i class="fas fa-shield-alt fa-2x mb-3" style="color: #4b6e46;"></i>
+                                    <h5>Intégrité</h5>
+                                    <p>Agir avec honnêteté et transparence dans toutes les situations</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="text-center mt-4">
+                            <h5>Mes qualités en mots-clés :</h5>
+                            <div class="mt-3">
+                                <span class="quality-badge">Persévérante</span>
+                                <span class="quality-badge">Curieuse</span>
+                                <span class="quality-badge">Organisée</span>
+                                <span class="quality-badge">Adaptable</span>
+                                <span class="quality-badge">Responsable</span>
+                                <span class="quality-badge">Positive</span>
+                                <span class="quality-badge">Ambitieuse</span>
+                                <span class="quality-badge">Empathique</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Autres Passions -->
+    <section class="py-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-10 mx-auto">
+                    <div class="interest-card">
+                        <div class="interest-icon">
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <h3>Autres Passions</h3>
+                        <p class="lead">Ce qui m'inspire au quotidien</p>
+                        
+                        <div class="row">
+                            <div class="col-md-4 text-center mb-4">
+                                <i class="fas fa-book-open fa-2x mb-3" style="color: #4b6e46;"></i>
+                                <h6>Lecture</h6>
+                                <small>Technologie, développement personnel, science-fiction</small>
+                            </div>
+                            <div class="col-md-4 text-center mb-4">
+                                <i class="fas fa-music fa-2x mb-3" style="color: #4b6e46;"></i>
+                                <h6>Musique</h6>
+                                <small>Diverse, de la musique classique aux découvertes actuelles</small>
+                            </div>
+                            <div class="col-md-4 text-center mb-4">
+                                <i class="fas fa-camera fa-2x mb-3" style="color: #4b6e46;"></i>
+                                <h6>Photographie</h6>
+                                <small>Capturer des moments uniques et des paysages</small>
+                            </div>
+                        </div>
+
+                        <div class="mt-4 p-4 rounded" style="background: rgba(75, 110, 70, 0.05);">
+                            <blockquote class="blockquote text-center">
+                                <p class="mb-0"><i>"Le succès n'est pas final, l'échec n'est pas fatal : c'est le courage de continuer qui compte."</i></p>
+                                <footer class="blockquote-footer mt-2">Winston Churchill</footer>
+                            </blockquote>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-4 text-center text-light" style="background-color: #1a1a1a;">
+        <div class="container">
+            <p>&copy; 2025 Acil Mabrouki. Tous droits réservés.</p>
+            <div class="social-links mt-3">
+                <a href="mailto:mabroukiacil46@gmail.com" class="social-icon"><i class="fas fa-envelope"></i></a>
+                <a href="https://linkedin.com" target="_blank" class="social-icon"><i class="fab fa-linkedin"></i></a>
+                <a href="https://github.com" target="_blank" class="social-icon"><i class="fab fa-github"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

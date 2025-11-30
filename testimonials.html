@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IIT - Institut International de Technologie</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .iit-hero {
+            background: linear-gradient(135deg, #2C3E50 0%, #4b6e46 100%);
+            color: white;
+            padding: 120px 0 80px;
+            text-align: center;
+        }
+
+        .iit-card {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            border-left: 4px solid #4b6e46;
+        }
+
+        .iit-feature {
+            text-align: center;
+            padding: 2rem 1rem;
+        }
+
+        .iit-feature i {
+            font-size: 3rem;
+            color: #4b6e46;
+            margin-bottom: 1rem;
+        }
+
+        .testimonial-card {
+            background: rgba(75, 110, 70, 0.05);
+            border-radius: 10px;
+            padding: 2rem;
+            margin: 1rem 0;
+            border-left: 4px solid #4b6e46;
+        }
+
+        .campus-image {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            border-radius: 10px;
+            margin-bottom: 1rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+        <div class="container-fluid">
+            <a class="navbar-brand fw-bold" href="index.html">Acil Mabrouki</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Accueil</a></li>
+                    <li class="nav-item"><a class="nav-link" href="formation.html">Formation</a></li>
+                    <li class="nav-item"><a class="nav-link" href="competences.html">Compétences</a></li>
+                    <li class="nav-item"><a class="nav-link" href="experience.html">Expérience</a></li>
+                    <li class="nav-item"><a class="nav-link" href="projets.html">Projets</a></li>
+                    <li class="nav-item"><a class="nav-link" href="quiz.html">Quiz</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+                    <li class="nav-item"><a class="nav-link" href="interests.html">Centres d'Intérêt</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="testimonials.html">IIT</a></li>
+
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="iit-hero">
+        <div class="container">
+            <h1 class="display-4 fw-bold mb-3">Institut International de Technologie</h1>
+            <p class="lead">Mon parcours académique en cycle d'ingénierie informatique</p>
+        </div>
+    </section>
+
+    <!-- Présentation de l'IIT -->
+    <section class="py-5 section-light">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-8 mx-auto">
+                    <div class="iit-card">
+                        <h2 class="text-center mb-4">À propos de l'IIT</h2>
+                        <p class="lead text-center">
+                            L'Institut International de Technologie (IIT) est un établissement d'enseignement supérieur 
+                            réputé pour son excellence dans la formation d'ingénieurs et de professionnels en technologies.
+                        </p>
+                        
+                        <div class="row mt-5">
+                            <div class="col-md-6">
+                                <div class="iit-feature">
+                                    <i class="fas fa-graduation-cap"></i>
+                                    <h5>Excellence Académique</h5>
+                                    <p>Formation de haut niveau avec des standards internationaux</p>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="iit-feature">
+                                    <i class="fas fa-flask"></i>
+                                    <h5>Recherche Innovante</h5>
+                                    <p>Focus sur l'innovation et la recherche appliquée</p>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="iit-feature">
+                                    <i class="fas fa-handshake"></i>
+                                    <h5>Partenariats Industriels</h5>
+                                    <p>Collaborations étroites avec l'industrie</p>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="iit-feature">
+                                    <i class="fas fa-globe"></i>
+                                    <h5>Vision Internationale</h5>
+                                    <p>Ouverture sur le monde et perspectives globales</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Mon Parcours à l'IIT -->
+    <section class="py-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-10 mx-auto">
+                    <div class="iit-card">
+                        <h2 class="text-center mb-4">Mon Parcours à l'IIT</h2>
+                        
+                        <div class="row">
+                            <div class="col-md-6">
+                                <h4>Cycle d'Ingénierie en Informatique</h4>
+                                <p><strong>Période :</strong> 2025 - 2028 (En cours)</p>
+                                <p><strong>Spécialisation :</strong> Génie Informatique</p>
+                                
+                                <h5 class="mt-4">Principaux Modules :</h5>
+                                <ul>
+                                    <li>Architecture des systèmes informatiques</li>
+                                    <li>Développement web et mobile avancé</li>
+                                    <li>Intelligence artificielle et machine learning</li>
+                                    <li>Cloud Computing et DevOps</li>
+                                    <li>Cybersécurité et réseaux</li>
+                                    <li>Gestion de projet informatique</li>
+                                </ul>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="text-center">
+                                    <!-- Placeholder pour image du campus -->
+                                    <div class="campus-image-placeholder bg-light rounded d-flex align-items-center justify-content-center">
+                                        <i class="fas fa-university fa-5x text-muted"></i>
+                                    </div>
+                                    <p class="text-muted mt-2">Campus de l'IIT Sfax</p>
+                                    
+                                    <div class="mt-4">
+                                        <h5>Projets Académiques</h5>
+                                        <p>Développement de solutions innovantes dans le cadre de ma formation</p>
+                                        <a href="projets.html" class="btn btn-primary">Voir mes projets</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Témoignages et Réalisations -->
+    <section class="py-5 section-light">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-8 mx-auto">
+                    <div class="iit-card">
+                        <h2 class="text-center mb-4">Impact de ma Formation</h2>
+                        
+                        <div class="testimonial-card">
+                            <h5>Développement Professionnel</h5>
+                            <p>
+                                "La formation à l'IIT m'a permis d'acquérir des compétences techniques solides 
+                                et une approche méthodologique qui me servent au quotidien dans mes projets 
+                                professionnels et personnels."
+                            </p>
+                            <div class="text-end">
+                                <strong>- Acil Mabrouki</strong>
+                            </div>
+                        </div>
+
+                        <div class="testimonial-card">
+                            <h5>Projets Concrets</h5>
+                            <p>
+                                "Grâce à l'approche pratique de l'IIT, j'ai pu travailler sur des projets réels 
+                                et développer des applications complètes qui m'ont préparée au monde professionnel."
+                            </p>
+                        </div>
+
+                        <div class="row mt-4 text-center">
+                            <div class="col-md-4">
+                                <div class="p-3">
+                                    <h3 class="text-primary">3+</h3>
+                                    <p>Années de formation</p>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="p-3">
+                                    <h3 class="text-primary">10+</h3>
+                                    <p>Projets académiques</p>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="p-3">
+                                    <h3 class="text-primary">5+</h3>
+                                    <p>Technologies maîtrisées</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    
+
+    <!-- Footer -->
+    <footer class="py-4 text-center text-light" style="background-color: #1a1a1a;">
+        <div class="container">
+            <p>&copy; 2025 Acil Mabrouki. Tous droits réservés.</p>
+            <div class="social-links mt-3">
+                <a href="mailto:mabroukiacil46@gmail.com" class="social-icon"><i class="fas fa-envelope"></i></a>
+                <a href="https://www.linkedin.com/in/acil-mabrouki-990a94307/" target="_blank" class="social-icon"><i class="fab fa-linkedin"></i></a>
+                <a href="https://github.com/acyylmabrouki" target="_blank" class="social-icon"><i class="fab fa-github"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

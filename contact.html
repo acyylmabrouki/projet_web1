@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact - Acil Mabrouki Portfolio</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top nav-custom">
+        <div class="container-fluid">
+            <a class="navbar-brand fw-bold" href="index.html">Acil Mabrouki</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Accueil</a></li>
+                    <li class="nav-item"><a class="nav-link" href="education.html">Formations</a></li>
+                    <li class="nav-item"><a class="nav-link" href="competences.html">Compétences</a></li>
+                    <li class="nav-item"><a class="nav-link" href="experience.html">Expérience</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="contact.html">Contact</a></li>
+                    <li class="nav-item"><a class="nav-link" href="interests.html">Centres d'Intérêt</a></li>
+                    <li class="nav-item"><a class="nav-link" href="testimonials.html">IIT</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section d-flex align-items-center justify-content-center position-relative">
+        <div class="overlay"></div>
+        <div class="hero-content text-center text-white position-relative z-1">
+            <h1 class="display-3 fw-bold mb-3 animate-fade-in">Contactez-moi</h1>
+            <p class="lead mb-4 animate-fade-in-delay">Discutons de votre prochain projet ou opportunité</p>
+        </div>
+    </section>
+
+    <!-- Contact Content -->
+    <main class="py-5">
+        <div class="container">
+            <div class="row g-5 align-items-center">
+                <!-- Formulaire de Contact -->
+                <div class="col-lg-6 animate-slide-in-left">
+                    <div class="contact-form-wrapper p-5 rounded-4" style="background: rgba(255, 255, 255, 0.95); box-shadow: 0 10px 40px rgba(75, 110, 70, 0.15);">
+                        <h2 class="mb-4 text-dark fw-bold">Envoyez-moi un message</h2>
+                        <form id="contactForm" class="needs-validation" novalidate>
+                            <!-- Nom -->
+                            <div class="mb-3">
+                                <label for="name" class="form-label">Nom Complet</label>
+                                <input type="text" class="form-control border-2" id="name" name="name" required>
+                                <div class="invalid-feedback">Veuillez entrer votre nom.</div>
+                            </div>
+
+                            <!-- Email -->
+                            <div class="mb-3">
+                                <label for="email" class="form-label">Adresse Email</label>
+                                <input type="email" class="form-control border-2" id="email" name="email" required>
+                                <div class="invalid-feedback">Veuillez entrer une adresse email valide.</div>
+                            </div>
+
+                            <!-- Téléphone -->
+                            <div class="mb-3">
+                                <label for="phone" class="form-label">Téléphone (Optionnel)</label>
+                                <input type="tel" class="form-control border-2" id="phone" name="phone">
+                            </div>
+
+                            <!-- Sujet -->
+                            <div class="mb-3">
+                                <label for="subject" class="form-label">Sujet</label>
+                                <input type="text" class="form-control border-2" id="subject" name="subject" required>
+                                <div class="invalid-feedback">Veuillez entrer un sujet.</div>
+                            </div>
+
+                            <!-- Message -->
+                            <div class="mb-3">
+                                <label for="message" class="form-label">Message</label>
+                                <textarea class="form-control border-2" id="message" name="message" rows="5" required></textarea>
+                                <div class="invalid-feedback">Veuillez entrer votre message.</div>
+                            </div>
+
+                            <!-- Bouton Submit -->
+                            <button type="submit" class="btn btn-custom btn-lg w-100 fw-bold">
+                                Envoyer le Message
+                            </button>
+                        </form>
+                        <div id="successMessage" class="alert alert-success mt-3 d-none" role="alert">
+                            Votre message a été envoyé avec succès! Je vous répondrai bientôt.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Informations de Contact -->
+                <div class="col-lg-6 animate-slide-in-right">
+                    <div class="contact-info">
+                        <h2 class="mb-5 fw-bold" style="color: #4b6e46;">Connectons-nous</h2>
+
+                        <!-- Email -->
+                        <div class="contact-item mb-4 p-4 rounded-3" style="background: rgba(75, 110, 70, 0.05); border-left: 5px solid #4b6e46;">
+                            <div class="d-flex align-items-center mb-2">
+                                <i class="fas fa-envelope me-3" style="color: #4b6e46; font-size: 24px;"></i>
+                                <h5 class="mb-0 fw-bold">Email</h5>
+                            </div>
+                            <p class="ms-5 mb-0">
+                                <a href="mailto:mabroukiacil46@gmail.com" class="text-decoration-none" style="color: #4b6e46;">mabroukiacil46@gmail.com</a>
+                            </p>
+                        </div>
+
+                        <!-- Téléphone -->
+                        <div class="contact-item mb-4 p-4 rounded-3" style="background: rgba(75, 110, 70, 0.05); border-left: 5px solid #4b6e46;">
+                            <div class="d-flex align-items-center mb-2">
+                                <i class="fas fa-phone me-3" style="color: #4b6e46; font-size: 24px;"></i>
+                                <h5 class="mb-0 fw-bold">Téléphone</h5>
+                            </div>
+                            <p class="ms-5 mb-0">
+                                <a href="tel:+21656155477" class="text-decoration-none" style="color: #4b6e46;">+216 56 155 477</a>
+                            </p>
+                        </div>
+
+                        <!-- Localisation -->
+                        <div class="contact-item mb-5 p-4 rounded-3" style="background: rgba(75, 110, 70, 0.05); border-left: 5px solid #4b6e46;">
+                            <div class="d-flex align-items-center mb-2">
+                                <i class="fas fa-map-marker-alt me-3" style="color: #4b6e46; font-size: 24px;"></i>
+                                <h5 class="mb-0 fw-bold">Localisation</h5>
+                            </div>
+                            <p class="ms-5 mb-0" style="color: #666;">Sfax, Tunisie</p>
+                        </div>
+
+                        <!-- Réseaux Sociaux -->
+                        <div>
+                            <h5 class="fw-bold mb-4" style="color: #4b6e46;">Suivez-moi</h5>
+                            <div class="social-links d-flex gap-3">
+                                <!-- Instagram -->
+                                <a href="https://instagram.com" target="_blank" class="social-icon rounded-circle d-flex align-items-center justify-content-center" style="width: 50px; height: 50px; background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%); color: white; transition: all 0.3s ease;">
+                                    <i class="fab fa-instagram fs-5"></i>
+                                </a>
+
+                                <!-- Facebook -->
+                                <a href="https://facebook.com" target="_blank" class="social-icon rounded-circle d-flex align-items-center justify-content-center" style="width: 50px; height: 50px; background: #1877F2; color: white; transition: all 0.3s ease;">
+                                    <i class="fab fa-facebook-f fs-5"></i>
+                                </a>
+
+                                <!-- WhatsApp -->
+                                <a href="https://wa.me/21656155477" target="_blank" class="social-icon rounded-circle d-flex align-items-center justify-content-center" style="width: 50px; height: 50px; background: #25D366; color: white; transition: all 0.3s ease;">
+                                    <i class="fab fa-whatsapp fs-5"></i>
+                                </a>
+
+                                <!-- LinkedIn -->
+                                <a href="https://linkedin.com" target="_blank" class="social-icon rounded-circle d-flex align-items-center justify-content-center" style="width: 50px; height: 50px; background: #0A66C2; color: white; transition: all 0.3s ease;">
+                                    <i class="fab fa-linkedin-in fs-5"></i>
+                                </a>
+
+                                <!-- GitHub -->
+                                <a href="https://github.com" target="_blank" class="social-icon rounded-circle d-flex align-items-center justify-content-center" style="width: 50px; height: 50px; background: #333; color: white; transition: all 0.3s ease;">
+                                    <i class="fab fa-github fs-5"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white text-center py-4 mt-5">
+        <div class="container">
+            <p class="mb-0">&copy; 2025 Acil Mabrouki. Tous droits réservés.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Form Validation
+        const form = document.getElementById('contactForm');
+        const successMessage = document.getElementById('successMessage');
+
+        form.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Validation Bootstrap
+            if (!form.checkValidity()) {
+                e.stopPropagation();
+                form.classList.add('was-validated');
+                return;
+            }
+
+            const formData = {
+                name: document.getElementById('name').value,
+                email: document.getElementById('email').value,
+                phone: document.getElementById('phone').value,
+                subject: document.getElementById('subject').value,
+                message: document.getElementById('message').value
+            };
+
+            console.log("[v0] Form Data:", formData);
+
+            // Show success message
+            successMessage.classList.remove('d-none');
+            
+            // Reset form
+            form.reset();
+            form.classList.remove('was-validated');
+
+            // Hide message after 5 seconds
+            setTimeout(() => {
+                successMessage.classList.add('d-none');
+            }, 5000);
+        });
+
+        // Social links hover effect
+        document.querySelectorAll('.social-icon').forEach(icon => {
+            icon.addEventListener('mouseenter', function() {
+                this.style.transform = 'scale(1.2) translateY(-5px)';
+                this.style.boxShadow = '0 10px 25px rgba(0, 0, 0, 0.2)';
+            });
+            icon.addEventListener('mouseleave', function() {
+                this.style.transform = 'scale(1) translateY(0)';
+                this.style.boxShadow = 'none';
+            });
+        });
+    </script>
+</body>
+</html>

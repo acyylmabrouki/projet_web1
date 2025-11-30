@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz - Acil Mabrouki Portfolio</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Palette de couleur verte militaire */
+        :root {
+            --army-green: #4a5d23;
+            --army-dark: #2f3d16;
+            --army-light: #6b8c23;
+            --army-sand: #a68a64;
+            --army-tan: #d6bd98;
+        }
+        
+        body {
+            background: linear-gradient(135deg, var(--army-dark) 0%, var(--army-green) 100%);
+            color: white;
+            min-height: 100vh;
+        }
+        
+        .navbar {
+            background-color: rgba(47, 61, 22, 0.95) !important;
+            backdrop-filter: blur(10px);
+        }
+        
+        .quiz-container {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 2rem;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            margin-top: 2rem;
+        }
+        
+        .question-block {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 1.5rem;
+            border-radius: 10px;
+            margin-bottom: 1.5rem;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+        
+        .question-block:hover {
+            background: rgba(255, 255, 255, 0.08);
+            transform: translateY(-2px);
+        }
+        
+        .question-text {
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: var(--army-tan);
+        }
+        
+        .form-check-input {
+            margin-top: 0.3em;
+        }
+        
+        .form-check-label {
+            margin-left: 10px;
+            cursor: pointer;
+            color: white;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(45deg, var(--army-green) 0%, var(--army-light) 100%);
+            border: none;
+            padding: 12px 30px;
+            font-weight: 600;
+        }
+        
+        .btn-primary:hover {
+            background: linear-gradient(45deg, var(--army-light) 0%, var(--army-green) 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+        
+        .btn-outline-light:hover {
+            background-color: var(--army-green);
+            border-color: var(--army-green);
+        }
+        
+        #quizResults {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 2rem;
+            border-radius: 15px;
+            margin-top: 2rem;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .section-title {
+            color: var(--army-tan);
+            font-weight: bold;
+        }
+        
+        .alert-info {
+            background-color: rgba(166, 138, 100, 0.2);
+            border-color: var(--army-sand);
+            color: var(--army-tan);
+        }
+        
+        .bg-success {
+            background-color: rgba(107, 140, 35, 0.3) !important;
+        }
+        
+        .bg-danger {
+            background-color: rgba(139, 0, 0, 0.3) !important;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+        <div class="container-fluid">
+            <a class="navbar-brand fw-bold" href="index.html">Acil Mabrouki</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Accueil</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="quiz.html">Quiz</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Quiz -->
+    <section class="py-5" style="min-height: 80vh; padding-top: 100px !important;">
+        <div class="container">
+            <h2 class="section-title text-center mb-4">Quiz - Code du Portfolio</h2>
+            <p class="lead text-light text-center mb-5">Testez vos connaissances sur le code HTML/CSS/JS de ce portfolio !</p>
+            
+            <!-- Test de visibilité -->
+            <div class="alert alert-info text-center">
+                <h5>🔄 TEST DE VISIBILITÉ</h5>
+                <p>Si vous voyez ce message, la page fonctionne !</p>
+                <button class="btn btn-sm btn-warning" onclick="forceInitialize()">Cliquez ici pour forcer l'initialisation du quiz</button>
+            </div>
+            
+            <div class="quiz-container">
+                <form id="quizForm">
+                    <div id="quizContent">
+                        <!-- Le quiz sera chargé ici par JavaScript -->
+                        <div class="text-center text-light">
+                            <div class="spinner-border text-primary mb-3" role="status">
+                                <span class="visually-hidden">Chargement...</span>
+                            </div>
+                            <p>Chargement du quiz...</p>
+                        </div>
+                    </div>
+                    <div class="mt-4 text-center">
+                        <button type="submit" class="btn btn-primary btn-lg">Valider les réponses</button>
+                    </div>
+                </form>
+                <div id="quizResults" style="display: none;" class="mt-4">
+                    <h4 class="section-title mb-3">Résultats</h4>
+                    <p class="h3 text-light mb-4">Score: <span id="scoreDisplay">0</span>/100</p>
+                    <div id="answersReview"></div>
+                    <div class="text-center mt-4">
+                        <button type="button" onclick="resetQuiz()" class="btn btn-outline-light">Recommencer le quiz</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        // 20 questions faciles sur le code du portfolio
+        const quizQuestions = [
+            {
+                question: "Quelle classe Bootstrap est utilisée pour la navigation fixe en haut ?",
+                options: ["fixed-nav", "sticky-top", "navbar-fixed", "fixed-header"],
+                correct: 1,
+                explanation: "La classe 'sticky-top' de Bootstrap permet à la navbar de rester fixe en haut lors du défilement."
+            },
+            {
+                question: "Quelle librairie est utilisée pour les icônes dans le portfolio ?",
+                options: ["Font Awesome", "Material Icons", "Bootstrap Icons", "Ionicons"],
+                correct: 0,
+                explanation: "Le portfolio utilise Font Awesome pour toutes les icônes (réseaux sociaux, compétences, etc.)."
+            },
+            {
+                question: "Comment est structuré le système de grille du portfolio ?",
+                options: ["Flexbox pur", "Grid CSS", "Bootstrap Grid", "Table HTML"],
+                correct: 2,
+                explanation: "Le portfolio utilise le système de grille de Bootstrap avec les classes row et col-*."
+            },
+            {
+                question: "Quelle méthode est utilisée pour le responsive design ?",
+                options: ["Media Queries CSS", "Grid System Bootstrap", "Flexbox CSS", "Toutes ces réponses"],
+                correct: 3,
+                explanation: "Le portfolio utilise toutes ces méthodes : Media Queries, le Grid System de Bootstrap et Flexbox."
+            },
+            {
+                question: "Quelle balise HTML est utilisée pour la navigation principale ?",
+                options: ["header", "nav", "menu", "div"],
+                correct: 1,
+                explanation: "La balise sémantique <nav> est utilisée pour la navigation principale."
+            },
+            {
+                question: "Comment sont gérés les liens actifs dans la navigation ?",
+                options: ["Classe 'active' manuelle", "JavaScript dynamique", "Bootstrap auto", "CSS :active"],
+                correct: 0,
+                explanation: "La classe 'active' est ajoutée manuellement dans le HTML pour indiquer la page courante."
+            },
+            {
+                question: "Quelle propriété CSS est utilisée pour le fond d'écran ?",
+                options: ["background-color", "background-image", "linear-gradient", "background"],
+                correct: 2,
+                explanation: "Le portfolio utilise linear-gradient pour créer des fonds dégradés."
+            },
+            {
+                question: "Comment le formulaire de contact est-il validé ?",
+                options: ["Validation HTML5 required", "Validation JavaScript custom", "Validation PHP côté serveur", "Aucune validation"],
+                correct: 1,
+                explanation: "Le formulaire utilise une validation JavaScript custom avec Bootstrap pour afficher les messages d'erreur."
+            },
+            {
+                question: "Quelle technologie est utilisée pour les animations de scroll ?",
+                options: ["jQuery Animate", "CSS Animations", "Intersection Observer API", "Aucune animation"],
+                correct: 2,
+                explanation: "Le portfolio utilise l'Intersection Observer API pour animer les éléments au scroll."
+            },
+            {
+                question: "Quelle classe Bootstrap donne un effet d'ombre ?",
+                options: ["shadow", "box-shadow", "drop-shadow", "bs-shadow"],
+                correct: 0,
+                explanation: "La classe 'shadow' de Bootstrap ajoute des ombres aux éléments."
+            },
+            {
+                question: "Comment sont créés les boutons arrondis ?",
+                options: ["border-radius CSS", "Classe Bootstrap rounded", "border-circle", "Les deux premières"],
+                correct: 3,
+                explanation: "Les boutons utilisent à la fois border-radius CSS et la classe Bootstrap 'rounded'."
+            },
+            {
+                question: "Quelle unité CSS est principalement utilisée pour les espacements ?",
+                options: ["px", "em", "rem", "%"],
+                correct: 2,
+                explanation: "Le portfolio utilise principalement 'rem' pour les espacements car c'est plus responsive."
+            },
+            {
+                question: "Comment est géré le responsive sur mobile ?",
+                options: ["Media queries", "Bootstrap breakpoints", "JavaScript", "Les deux premières"],
+                correct: 3,
+                explanation: "Le responsive utilise à la fois les media queries CSS et les breakpoints de Bootstrap."
+            },
+            {
+                question: "Quelle propriété CSS crée l'effet de flou derrière la navbar ?",
+                options: ["filter: blur()", "backdrop-filter", "blur()", "css-filter"],
+                correct: 1,
+                explanation: "La propriété 'backdrop-filter: blur()' crée l'effet de flou derrière la navbar transparente."
+            },
+            {
+                question: "Comment sont alignés les éléments dans la navbar ?",
+                options: ["text-align", "float", "Flexbox", "Grid"],
+                correct: 2,
+                explanation: "Bootstrap utilise Flexbox pour aligner les éléments dans la navbar."
+            },
+            {
+                question: "Quelle classe Bootstrap centre le texte ?",
+                options: ["text-center", "center-text", "align-center", "text-middle"],
+                correct: 0,
+                explanation: "La classe 'text-center' de Bootstrap centre le texte horizontalement."
+            },
+            {
+                question: "Comment sont créées les cartes de projet ?",
+                options: ["Divs normales", "Composant Bootstrap card", "CSS custom", "Bootstrap card"],
+                correct: 3,
+                explanation: "Les projets utilisent le composant 'card' de Bootstrap pour un design cohérent."
+            },
+            {
+                question: "Quelle méthode est utilisée pour les transitions fluides ?",
+                options: ["transition CSS", "jQuery animate", "JavaScript setTimeout", "CSS animations"],
+                correct: 0,
+                explanation: "Les transitions utilisent la propriété CSS 'transition' pour des effets fluides."
+            },
+            {
+                question: "Comment le quiz calcule-t-il le score ?",
+                options: ["5 points par question", "Points variables", "Pourcentage de bonnes réponses", "Basé sur le temps"],
+                correct: 0,
+                explanation: "Chaque question rapporte 5 points, pour un total de 100 points avec 20 questions."
+            },
+            {
+                question: "Quelle balise HTML est utilisée pour le pied de page ?",
+                options: ["bottom", "footer", "end", "div"],
+                correct: 1,
+                explanation: "La balise sémantique <footer> est utilisée pour le pied de page."
+            }
+        ];
+
+        // Force initialization function
+        function forceInitialize() {
+            console.log("🚀 FORCING QUIZ INITIALIZATION");
+            initializeQuiz();
+        }
+
+        // Initialize quiz
+        function initializeQuiz() {
+            console.log("🎯 Initializing quiz...");
+            
+            const quizContent = document.getElementById('quizContent');
+            console.log("Quiz content element found:", quizContent);
+            
+            if (!quizContent) {
+                console.error("❌ CRITICAL: quizContent element not found!");
+                return;
+            }
+            
+            let quizHTML = '';
+            
+            quizQuestions.forEach((question, index) => {
+                quizHTML += `
+                    <div class="question-block">
+                        <h5 class="question-text">${index + 1}. ${question.question}</h5>
+                `;
+                
+                question.options.forEach((option, optIndex) => {
+                    quizHTML += `
+                        <div class="form-check mb-2">
+                            <input class="form-check-input" type="radio" name="question${index}" id="q${index}opt${optIndex}" value="${optIndex}">
+                            <label class="form-check-label" for="q${index}opt${optIndex}">
+                                ${option}
+                            </label>
+                        </div>
+                    `;
+                });
+                
+                quizHTML += `</div>`;
+            });
+            
+            quizContent.innerHTML = quizHTML;
+            console.log("✅ Quiz initialized successfully!");
+            
+            // Vérification visuelle
+            const questions = document.querySelectorAll('.question-block');
+            console.log(`📊 ${questions.length} questions créées`);
+            
+            if (questions.length === 0) {
+                console.error("❌ Aucune question créée !");
+                quizContent.innerHTML = '<div class="alert alert-danger">Erreur: Aucune question n\'a pu être créée</div>';
+            }
+        }
+
+        // Calculate score
+        function calculateScore(e) {
+            e.preventDefault();
+            console.log("📊 Calculating score...");
+            
+            let score = 0;
+            const results = [];
+            const totalQuestions = quizQuestions.length;
+            const pointsPerQuestion = 100 / totalQuestions;
+
+            quizQuestions.forEach((q, index) => {
+                const selected = document.querySelector(`input[name="question${index}"]:checked`);
+                
+                if (selected) {
+                    const userAnswer = parseInt(selected.value);
+                    const isCorrect = userAnswer === q.correct;
+                    if (isCorrect) score += pointsPerQuestion;
+                    
+                    results.push({
+                        question: q.question,
+                        userAnswer: q.options[userAnswer],
+                        correctAnswer: q.options[q.correct],
+                        isCorrect: isCorrect,
+                        explanation: q.explanation
+                    });
+                } else {
+                    results.push({
+                        question: q.question,
+                        userAnswer: "Aucune réponse",
+                        correctAnswer: q.options[q.correct],
+                        isCorrect: false,
+                        explanation: q.explanation
+                    });
+                }
+            });
+
+            // Display results
+            document.getElementById('scoreDisplay').textContent = Math.round(score);
+            const reviewDiv = document.getElementById('answersReview');
+            
+            let reviewHTML = '';
+            results.forEach((result, index) => {
+                reviewHTML += `
+                    <div class="mb-3 p-3 ${result.isCorrect ? 'bg-success' : 'bg-danger'} rounded">
+                        <h6 class="text-light">${index + 1}. ${result.question}</h6>
+                        <p class="mb-1 text-light">Votre réponse: <strong>${result.userAnswer}</strong></p>
+                        <p class="mb-1 text-light">Réponse correcte: <strong>${result.correctAnswer}</strong></p>
+                        <p class="mb-0 text-light"><small><em>${result.explanation}</em></small></p>
+                    </div>
+                `;
+            });
+            
+            reviewDiv.innerHTML = reviewHTML;
+            document.getElementById('quizResults').style.display = 'block';
+            document.getElementById('quizResults').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Reset quiz
+        function resetQuiz() {
+            document.getElementById('quizForm').reset();
+            document.getElementById('quizResults').style.display = 'none';
+            initializeQuiz();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Event listeners
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log("📄 DOM Content Loaded");
+            console.log("📍 Current URL:", window.location.href);
+            
+            // Initialize quiz immediately
+            setTimeout(() => {
+                initializeQuiz();
+            }, 100);
+            
+            // Add form submit listener
+            const quizForm = document.getElementById('quizForm');
+            if (quizForm) {
+                quizForm.addEventListener('submit', calculateScore);
+                console.log("✅ Form event listener attached");
+            }
+        });
+
+        // Fallback initialization after full page load
+        window.addEventListener('load', function() {
+            console.log("🖼️ Window Fully Loaded");
+            // Vérifier si le quiz n'est pas initialisé
+            const questions = document.querySelectorAll('.question-block');
+            if (questions.length === 0) {
+                console.log("🔄 Fallback initialization triggered");
+                initializeQuiz();
+            }
+        });
+    </script>
+</body>
+</html>
