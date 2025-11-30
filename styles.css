@@ -28,6 +28,65 @@ body {
     background-color: var(--light-bg);
 }
 
+/* Container pour la photo militaire */
+.military-profile-container {
+    position: relative;
+    display: inline-block;
+    width: 200px;
+    height: 200px;
+}
+
+/* Image de profil */
+.military-profile-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+    position: relative;
+    z-index: 2;
+    border: 3px solid #a68a64; /* Bordure sable */
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+    transition: all 0.3s ease;
+}
+
+/* Cadre militaire animé */
+.military-frame {
+    position: absolute;
+    top: -8px;
+    left: -8px;
+    right: -8px;
+    bottom: -8px;
+    border-radius: 50%;
+    background: linear-gradient(45deg, #4a5d23, #2f3d16, #6b8c23);
+    z-index: 1;
+    animation: rotateFrame 4s linear infinite;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+}
+
+/* Animation du cadre */
+@keyframes rotateFrame {
+    0% {
+        transform: rotate(0deg);
+    }
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+/* Effet au survol */
+.military-profile-img:hover {
+    transform: scale(1.05);
+    border-color: #d6bd98;
+    box-shadow: 0 8px 25px rgba(166, 138, 100, 0.4);
+}
+
+/* Version responsive */
+@media (max-width: 768px) {
+    .military-profile-container {
+        width: 120px;
+        height: 120px;
+    }
+}
 /* Navigation */
 .navbar {
     background: linear-gradient(135deg, var(--primary-color) 0%, var(--dark-bg) 100%);
